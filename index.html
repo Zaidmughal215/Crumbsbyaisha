@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crumbs by Ayesha - Premium Cake & Dessert Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styles */
+        :root {
+            --soft-pink: #fde8ed; /* Baby Pink Background */
+            --off-white: #ffffff; /* Card/Block Color */
+            --dark-text: #4a4a4a;
+            --pink-accent: #e598b0; /* Hover/Accent Color */
+            --light-shadow: 0 4px 12px rgba(229, 152, 176, 0.15); /* Soft Pink Shadow */
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--soft-pink);
+            color: var(--dark-text);
+            line-height: 1.6;
+            padding: 20px 0;
+            opacity: 0; /* Initial state for fade-in */
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Header & Brand */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 0 60px;
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--pink-accent);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.05);
+            display: inline-block;
+            transition: transform 0.5s ease-out;
+        }
+
+        .brand-name:hover {
+            transform: scale(1.02);
+        }
+
+        /* Menu Sections */
+        .category-section {
+            background-color: var(--off-white);
+            border-radius: 18px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: var(--light-shadow);
+            transition: box-shadow var(--transition-speed);
+        }
+
+        .category-section:hover {
+            box-shadow: 0 8px 25px rgba(229, 152, 176, 0.25);
+        }
+
+        .category-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--pink-accent);
+            text-align: center;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .category-title i {
+            margin-right: 10px;
+            font-style: normal; /* To prevent font issues with emojis */
+        }
+
+        /* Item Grid */
+        .item-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .menu-card {
+            background-color: var(--soft-pink);
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(229, 152, 176, 0.2);
+            transition: all var(--transition-speed) ease;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 6px 15px rgba(229, 152, 176, 0.4),
+                        0 0 0 3px var(--pink-accent); /* Subtle glowing border */
+        }
+
+        .item-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--dark-text);
+        }
+
+        .item-price {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--pink-accent);
+            margin-bottom: 15px;
+        }
+
+        .item-description {
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            color: var(--dark-text);
+            min-height: 40px; /* Consistent height */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.4;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 10px 25px;
+            background-color: var(--pink-accent);
+            color: var(--off-white);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all var(--transition-speed) ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background-color: var(--soft-pink);
+            color: var(--pink-accent);
+            border: 2px solid var(--pink-accent);
+            box-shadow: 0 0 10px var(--pink-accent); /* Soft glow */
+        }
+
+        /* Specialized/List Styles */
+        .list-section {
+            text-align: left;
+            margin-top: 25px;
+        }
+
+        .list-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--pink-accent);
+            margin: 20px 0 10px;
+            text-align: center;
+        }
+
+        .flavour-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 15px;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .flavour-list li {
+            background-color: var(--soft-pink);
+            padding: 5px 12px;
+            border-radius: 6px;
+            border: 1px solid var(--pink-accent);
+        }
+
+        .note {
+            font-size: 0.85rem;
+            color: var(--dark-text);
+            text-align: center;
+            margin-top: 30px;
+            padding: 10px;
+            border-top: 1px dashed var(--pink-accent);
+            border-bottom: 1px dashed var(--pink-accent);
+            line-height: 1.4;
+        }
+
+        /* Divider */
+        .divider {
+            height: 1px;
+            width: 80%;
+            margin: 50px auto;
+            background: linear-gradient(to right, transparent, var(--pink-accent), transparent);
+            opacity: 0.5;
+            border: none;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 0 20px;
+            font-size: 0.85rem;
+            color: var(--dark-text);
+            opacity: 0.8;
+        }
+
+        /* Responsiveness (Mobile-first) */
+        @media (max-width: 768px) {
+            .brand-name {
+                font-size: 2.5rem;
+            }
+
+            .category-section {
+                padding: 30px 15px;
+                margin-bottom: 40px;
+            }
+
+            .category-title {
+                font-size: 1.8rem;
+            }
+
+            .item-grid {
+                gap: 20px;
+            }
+
+            .item-description {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 20px 0 40px;
+            }
+            .brand-name {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <h1 class="brand-name">Crumbs by Ayesha</h1>
+        </header>
+
+        <section class="category-section" id="cakes">
+            <h2 class="category-title"><i>🎂</i> Cakes</h2>
+
+            <div class="list-section">
+                <p class="list-title">Flavours</p>
+                <ul class="flavour-list">
+                    <li>Chocolate Ganache</li>
+                    <li>Chocolate Fudge</li>
+                    <li>Double Chocolate</li>
+                    <li>Caramel</li>
+                    <li>Pineapple</li>
+                    <li>Black Forest</li>
+                    <li>Nutella</li>
+                    <li>Lotus</li>
+                    <li>Red Velvet</li>
+                </ul>
+            </div>
+
+            <h3 class="list-title">Customized Cakes</h3>
+            <div class="item-grid">
+                <div class="menu-card" data-item="Plain Cream Customisation">
+                    <p class="item-name">Plain Cream Customisation</p>
+                    <p class="item-description">Elegant, simple cream designs.</p>
+                    <p class="item-price">1200 per lb</p>
+                    <button class="button order-btn">Order Now</button>
+                </div>
+                <div class="menu-card" data-item="Cream with Fondant Customisation">
+                    <p class="item-name">Cream with Fondant</p>
+                    <p class="item-description">Cream base with minimal fondant accents.</p>
+                    <p class="item-price">1500 per lb</p>
+                    <button class="button order-btn">Order Now</button>
+                </div>
+                <div class="menu-card" data-item="Full Fondant Cake">
+                    <p class="item-name">Full Fondant Cakes</p>
+                    <p class="item-description">Intricate, fully sculpted designs.</p>
+                    <p class="item-price">2000 per lb</p>
+                    <button class="button order-btn">Order Now</button>
+                </div>
+                <div class="menu-card" data-item="Bento Cake">
+                    <p class="item-name">Bento Cakes</p>
+                    <p class="item-description">Single-serving, trendy mini cakes.</p>
+                    <p class="item-price">700 rs</p>
+                    <button class="button order-btn">Order Now</button>
+                </div>
+            </div>
+
+            <p class="note">
+                <strong>Note:</strong> Prices may vary depending on the complexity of customization. DM your reference picture for a precise quote.
+            </p>
+        </section>
+        
+        <hr class="divider">
+
+        <section class="category-section" id="brownies">
+            <h2 class="category-title"><i>🍫</i> Brownies</h2>
+
+            <div class="item-grid">
+                <div class="menu-card" data-item="Brownies (6 pieces)">
+                    <p class="item-name">Brownies (6 pieces)</p>
+                    <p class="item-description">
+                        Flavours: Chocolate Chips, Double Chocolate, Chocolate Fudge, Nutella
+                    </p>
+                    <p class="item-price">1200 rs</p>
+                    <button class="button order-btn">Order Now</button>
+                </div>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <section class="category-section" id="cookies">
+            <h2 class="category-title"><i>🍪</i> Cookies</h2>
+
+            <div class="item-grid">
+                <div class="menu-card" data-item="Cookies (6 pieces)">
+                    <p class="item-name">Cookies (6 pieces)</p>
+                    <p class="item-description">
+                        Flavours: Chocolate Chips, Double Chocolate, Chocolate Fudge
+                    </p>
+                    <p class="item-price">1200 rs</p>
+                    <button class="button order-btn">Order Now</button>
+                </div>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <section class="category-section" id="cupcakes">
+            <h2 class="category-title"><i>🧁</i> Customized Cupcakes</h2>
+
+            <div class="item-grid">
+                <div class="menu-card" data-item="Simple Cream Cupcakes (6 pcs)">
+                    <p class="item-name">Simple Cream Cupcakes (6 pcs)</p>
+                    <p class="item-description">Classic swirl with simple toppings.</p>
+                    <p class="item-price">1000 rs</p>
+                    <button class="button order-btn">Order Now</button>
+                </div>
+                <div class="menu-card" data-item="Customised Cream Cupcakes (6 pcs)">
+                    <p class="item-name">Customised Cream Cupcakes (6 pcs)</p>
+                    <p class="item-description">Personalized cream colours or simple designs.</p>
+                    <p class="item-price">1200 rs</p>
+                    <button class="button order-btn">Order Now</button>
+                </div>
+                <div class="menu-card" data-item="Customised Fondant Cupcakes (6 pcs)">
+                    <p class="item-name">Customised Fondant Cupcakes (6 pcs)</p>
+                    <p class="item-description">Intricate 3D fondant toppers.</p>
+                    <p class="item-price">1500 rs</p>
+                    <button class="button order-btn">Order Now</button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="footer">
+        © 2025 This Code is generated By Zaid Mughal A passionate Coder and graphic designer 
+    </footer>
+
+    <script>
+        // JavaScript for WhatsApp Integration
+        document.addEventListener('DOMContentLoaded', () => {
+            const orderButtons = document.querySelectorAll('.order-btn');
+            const whatsappNumber = '923066816778'; // WhatsApp API requires number without '+'
+
+            orderButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    // Get the name of the item from the parent menu-card's data attribute
+                    const itemElement = e.target.closest('.menu-card');
+                    const itemName = itemElement ? itemElement.dataset.item : 'an unknown item';
+
+                    // Construct the pre-filled message
+                    const message = `I want to buy: *${itemName}*. Please confirm the order.`;
+                    
+                    // Encode the message for the URL
+                    const encodedMessage = encodeURIComponent(message);
+                    
+                    // Create the WhatsApp URL (using the Web/Desktop API)
+                    const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+                    
+                    // Open the WhatsApp chat in a new tab
+                    window.open(whatsappURL, '_blank');
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
